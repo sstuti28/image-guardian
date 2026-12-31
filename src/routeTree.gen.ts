@@ -9,16 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiRiskScoreRouteImport } from './routes/api/risk-score'
-import { Route as ApiReverseImageSearchRouteImport } from './routes/api/reverse-image-search'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ApiDraftTakedownRouteImport } from './routes/api/draft-takedown'
+import { Route as ApiReverseImageSearchRouteImport } from './routes/api/reverse-image-search'
+import { Route as ApiRiskScoreRouteImport } from './routes/api/risk-score'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -26,14 +26,14 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiRiskScoreRoute = ApiRiskScoreRouteImport.update({
-  id: '/api/risk-score',
-  path: '/api/risk-score',
+const ApiDraftTakedownRoute = ApiDraftTakedownRouteImport.update({
+  id: '/api/draft-takedown',
+  path: '/api/draft-takedown',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiReverseImageSearchRoute = ApiReverseImageSearchRouteImport.update({
@@ -41,9 +41,9 @@ const ApiReverseImageSearchRoute = ApiReverseImageSearchRouteImport.update({
   path: '/api/reverse-image-search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiDraftTakedownRoute = ApiDraftTakedownRouteImport.update({
-  id: '/api/draft-takedown',
-  path: '/api/draft-takedown',
+const ApiRiskScoreRoute = ApiRiskScoreRouteImport.update({
+  id: '/api/risk-score',
+  path: '/api/risk-score',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -110,11 +110,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -124,18 +124,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/risk-score': {
-      id: '/api/risk-score'
-      path: '/api/risk-score'
-      fullPath: '/api/risk-score'
-      preLoaderRoute: typeof ApiRiskScoreRouteImport
+    '/api/draft-takedown': {
+      id: '/api/draft-takedown'
+      path: '/api/draft-takedown'
+      fullPath: '/api/draft-takedown'
+      preLoaderRoute: typeof ApiDraftTakedownRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/reverse-image-search': {
@@ -145,11 +145,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReverseImageSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/draft-takedown': {
-      id: '/api/draft-takedown'
-      path: '/api/draft-takedown'
-      fullPath: '/api/draft-takedown'
-      preLoaderRoute: typeof ApiDraftTakedownRouteImport
+    '/api/risk-score': {
+      id: '/api/risk-score'
+      path: '/api/risk-score'
+      fullPath: '/api/risk-score'
+      preLoaderRoute: typeof ApiRiskScoreRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
